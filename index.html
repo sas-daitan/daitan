@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>daitan | Audace et Performance Commerciale</title>
+    <!-- Chargement de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configuration de Tailwind pour les couleurs personnalisées -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'daitan-blue': '#60a5fa', // Bleu pour l'audace/croissance
+                        'daitan-green': '#34d399', // Vert pour la performance/résultats
+                        'daitan-dark': '#0f172a', // Marine foncé (fond)
+                        'daitan-light-dark': '#1e293b', // Marine clair (cartes)
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <!-- Font Awesome pour les icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* Styles pour un défilement fluide entre les sections */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Styles spécifiques pour les petits écrans (Mobile First) */
+        @media (max-width: 768px) {
+            .mobile-padding {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+            .grid-cols-3-md {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* SVG Logo intégré pour une qualité parfaite et un rendu fiable */
+        .daitan-logo-svg {
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .daitan-logo-svg .arrow-stroke {
+            stroke: url(#gradient-arrow);
+        }
+        .daitan-logo-svg .circle-stroke {
+            stroke: url(#gradient-circle);
+        }
+    </style>
+</head>
+
+<body class="bg-daitan-dark text-white font-sans antialiased">
+
+    <!-- Définitions SVG pour le gradient du logo -->
+    <svg style="display: none;">
+        <defs>
+            <linearGradient id="gradient-arrow" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#60a5fa;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#34d399;stop-opacity:1" />
+            </linearGradient>
+            <linearGradient id="gradient-circle" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#34d399;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#60a5fa;stop-opacity:1" />
+            </linearGradient>
+        </defs>
+    </svg>
+
+    <!-- Logo Composant (SVG Inline) -->
+    <div id="logo-template" style="display: none;">
+        <svg class="daitan-logo-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+            <!-- Background Circle -->
+            <circle cx="50" cy="50" r="48" fill="rgba(30, 41, 59, 0.7)" class="circle-stroke" stroke-width="2"/>
+            <!-- Growth Arrow -->
+            <path d="M 25 75 L 50 50 L 75 25" fill="none" class="arrow-stroke" stroke-width="6" stroke-linecap="round"/>
+            <!-- Text (daitan) -->
+            <text x="50" y="70" font-family="Poppins, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#f1f5f9">daitan</text>
+            <text x="50" y="85" font-family="Lato, sans-serif" font-size="10" font-weight="400" text-anchor="middle" fill="#cbd5e1">AUDACE</text>
+        </svg>
+    </div>
+    <script>
+        function createLogo(width) {
+            const container = document.createElement('div');
+            container.style.width = width;
+            container.style.height = width;
+            container.innerHTML = document.getElementById('logo-template').innerHTML;
+            return container;
+        }
+    </script>
+
+
+    <!-- Section 1: HEADER & HERO -->
+    <header class="fixed top-0 left-0 right-0 bg-daitan-dark bg-opacity-95 backdrop-blur-sm z-50 shadow-lg">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-16">
+            <div class="flex items-center space-x-2">
+                <script>document.write(createLogo('40px').outerHTML);</script>
+                <a href="#hero" class="text-2xl font-bold text-daitan-blue tracking-wider">daitan</a>
+            </div>
+            <div class="hidden md:flex space-x-8">
+                <a href="#mission" class="text-white hover:text-daitan-green transition duration-300">Mission</a>
+                <a href="#piliers" class="text-white hover:text-daitan-green transition duration-300">Piliers</a>
+                <a href="#modeles" class="text-white hover:text-daitan-green transition duration-300">Tarifs</a>
+                <a href="#contact" class="px-3 py-1 border border-daitan-green text-daitan-green rounded-full hover:bg-daitan-green hover:text-daitan-dark transition duration-300">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="w-full">
+        <!-- HERO Section -->
+        <section id="hero" class="relative overflow-hidden pt-16 min-h-screen flex items-center justify-center mobile-padding">
+            <div class="absolute inset-0 bg-cover bg-center opacity-10" style="background-image: url('https://placehold.co/1920x1080/0f172a/60a5fa?text=CROISSANCE');"></div>
+            
+            <div class="relative z-10 max-w-4xl mx-auto text-center py-20">
+                <div class="w-24 h-24 mx-auto mb-6">
+                    <script>document.write(createLogo('100%').outerHTML);</script>
+                </div>
+                <h1 class="text-6xl md:text-8xl font-extrabold mb-4 leading-tight">
+                    <span class="text-daitan-blue">Audace</span> pour la <span class="text-daitan-green">Performance</span>.
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-300 mb-8 max-w-3xl mx-auto">
+                    daitan (大胆) : L'expertise japonaise de l'audace au service de votre croissance commerciale. Nous sommes votre Force de Vente Supplétive et votre architecte de stratégie.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-6">
+                    <a href="#contact" class="bg-daitan-green text-daitan-dark font-bold py-3 px-8 rounded-full shadow-lg hover:shadow-xl hover:bg-opacity-90 transition duration-300 transform hover:scale-105">
+                        Démarrer l'Accélération
+                    </a>
+                    <a href="#piliers" class="bg-transparent border-2 border-daitan-blue text-daitan-blue font-bold py-3 px-8 rounded-full hover:bg-daitan-blue hover:text-daitan-dark transition duration-300 transform hover:scale-105">
+                        Découvrir nos Piliers
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: MISSION & PROBLÉMATIQUE -->
+        <section id="mission" class="py-20 mobile-padding">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-5xl font-extrabold text-daitan-green mb-4">Le Défi de la Croissance</h2>
+                    <p class="text-xl text-gray-400">Pourquoi la plupart des PME peinent à scaler leurs ventes.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                    <!-- Problème 1 -->
+                    <div class="bg-daitan-light-dark p-8 rounded-xl shadow-2xl border-t-4 border-daitan-blue transform hover:scale-[1.02] transition duration-300">
+                        <i class="fa-solid fa-clock text-4xl text-daitan-blue mb-4"></i>
+                        <h3 class="text-2xl font-bold mb-3">Saturation Opérationnelle</h3>
+                        <p class="text-gray-400">Les équipes internes sont absorbées par la gestion, laissant peu de temps pour la prospection et la réflexion stratégique.</p>
+                    </div>
+                    <!-- Problème 2 -->
+                    <div class="bg-daitan-light-dark p-8 rounded-xl shadow-2xl border-t-4 border-daitan-green transform hover:scale-[1.02] transition duration-300">
+                        <i class="fa-solid fa-users-slash text-4xl text-daitan-green mb-4"></i>
+                        <h3 class="text-2xl font-bold mb-3">Expertise Non Disponible</h3>
+                        <p class="text-gray-400">Difficulté à recruter rapidement des profils de vente B2B seniors, capables d'opérer immédiatement sur des cycles complexes.</p>
+                    </div>
+                    <!-- Problème 3 -->
+                    <div class="bg-daitan-light-dark p-8 rounded-xl shadow-2xl border-t-4 border-daitan-blue transform hover:scale-[1.02] transition duration-300">
+                        <i class="fa-solid fa-puzzle-piece text-4xl text-daitan-blue mb-4"></i>
+                        <h3 class="text-2xl font-bold mb-3">Processus Non Structurés</h3>
+                        <p class="text-gray-400">Absence de processus commerciaux standardisés, outillage CRM incomplet, menant à un pilotage aléatoire des KPI.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: PROPOSITION DE VALEUR -->
+        <section class="py-20 bg-daitan-light-dark mobile-padding">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h2 class="text-5xl font-extrabold text-white mb-4">L'Avantage daitan</h2>
+                        <h3 class="text-3xl font-bold text-daitan-blue mb-8">Votre Audace Stratégique, Notre Exécution</h3>
+                        <p class="text-lg text-gray-400 mb-6">
+                            daitan n'est pas un simple prestataire. Nous sommes votre **département commercial supplétif** et votre partenaire en stratégie de croissance. Nous fournissons l'équipe, la méthode et l'audace pour convertir l'ambition en résultats mesurables.
+                        </p>
+                        <ul class="space-y-4">
+                            <li class="flex items-start space-x-3">
+                                <i class="fa-solid fa-shield-halved text-daitan-green text-2xl mt-1"></i>
+                                <p class="text-white font-semibold">Expertise Immédiate :</p>
+                                <p class="text-gray-400">Zéro délai de recrutement, performance senior dès J+1.</p>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <i class="fa-solid fa-layer-group text-daitan-green text-2xl mt-1"></i>
+                                <p class="text-white font-semibold">Accélération Structurée :</p>
+                                <p class="text-gray-400">Nous bâtissons des processus robustes pour une croissance pérenne.</p>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <i class="fa-solid fa-chart-pie text-daitan-green text-2xl mt-1"></i>
+                                <p class="text-white font-semibold">Risque Maîtrisé :</p>
+                                <p class="text-gray-400">Des coûts variables indexés sur le temps ou, audacieusement, sur la performance.</p>
+                            </li>
+                        </ul>
+                    </div>
+                    <!-- Image de la croissance -->
+                    <div class="relative h-96 rounded-xl overflow-hidden shadow-3xl">
+                        <img src="https://placehold.co/800x600/1e293b/60a5fa?text=ACCELERATION+DE+CROISSANCE" alt="Graphique de croissance montrant une accélération" class="w-full h-full object-cover opacity-80">
+                        <div class="absolute inset-0 bg-daitan-blue opacity-20"></div>
+                        <div class="absolute bottom-6 left-6 p-4 bg-daitan-dark bg-opacity-80 rounded-lg">
+                            <p class="text-xl font-bold text-daitan-green">Dépassez 40% de conversion</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: NOS 6 PILIERS D'ACTION (Carte d'Événement Dynamique) -->
+        <section id="piliers" class="py-20 mobile-padding">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-5xl font-extrabold text-white mb-4">Nos 6 Piliers d'Action</h2>
+                    <p class="text-xl text-gray-400">Une couverture 360° du cycle de vente pour un succès pérenne.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Pilier 1: Stratégie Commerciale -->
+                    <div class="group bg-daitan-light-dark p-6 rounded-xl border border-daitan-light-dark hover:border-daitan-green transition duration-300">
+                        <i class="fa-solid fa-compass-drafting text-4xl text-daitan-blue group-hover:text-daitan-green mb-4 transition duration-300"></i>
+                        <h3 class="text-2xl font-bold text-white mb-2">Stratégie Commerciale</h3>
+                        <p class="text-gray-400 text-sm">Définition de l'ICP, positionnement GTM, feuille de route actionnable.</p>
+                    </div>
+                    <!-- Pilier 2: Prospection Commerciale -->
+                    <div class="group bg-daitan-light-dark p-6 rounded-xl border border-daitan-light-dark hover:border-daitan-blue transition duration-300">
+                        <i class="fa-solid fa-search-dollar text-4xl text-daitan-blue group-hover:text-daitan-green mb-4 transition duration-300"></i>
+                        <h3 class="text-2xl font-bold text-white mb-2">Activation & Pipeline</h3>
+                        <p class="text-gray-400 text-sm">Force de vente supplétive et génération de leads multi-canal qualifiés.</p>
+                    </div>
+                    <!-- Pilier 3: Présentation & Soutenance -->
+                    <div class="group bg-daitan-light-dark p-6 rounded-xl border border-daitan-light-dark hover:border-daitan-green transition duration-300">
+                        <i class="fa-solid fa-chalkboard-user text-4xl text-daitan-blue group-hover:text-daitan-green mb-4 transition duration-300"></i>
+                        <h3 class="text-2xl font-bold text-white mb-2">Maîtrise du Closing</h3>
+                        <p class="text-gray-400 text-sm">Construction d'offres, pitchs percutants et négociation de cycles complexes.</p>
+                    </div>
+                    <!-- Pilier 4: Processus & Outillage -->
+                    <div class="group bg-daitan-light-dark p-6 rounded-xl border border-daitan-light-dark hover:border-daitan-blue transition duration-300">
+                        <i class="fa-solid fa-cogs text-4xl text-daitan-blue group-hover:text-daitan-green mb-4 transition duration-300"></i>
+                        <h3 class="text-2xl font-bold text-white mb-2">Processus & Outillage</h3>
+                        <p class="text-gray-400 text-sm">Optimisation du funnel de vente, implémentation CRM et automatisation (Sales Automation).</p>
+                    </div>
+                    <!-- Pilier 5: Métriques, Rituels & KPIs -->
+                    <div class="group bg-daitan-light-dark p-6 rounded-xl border border-daitan-light-dark hover:border-daitan-green transition duration-300">
+                        <i class="fa-solid fa-chart-line text-4xl text-daitan-blue group-hover:text-daitan-green mb-4 transition duration-300"></i>
+                        <h3 class="text-2xl font-bold text-white mb-2">Pilotage Data-Driven</h3>
+                        <p class="text-gray-400 text-sm">Définition des KPIs pertinents, dashboards en temps réel et animation des rituels de vente.</p>
+                    </div>
+                    <!-- Pilier 6: Recrutement & Formation -->
+                    <div class="group bg-daitan-light-dark p-6 rounded-xl border border-daitan-light-dark hover:border-daitan-blue transition duration-300">
+                        <i class="fa-solid fa-user-graduate text-4xl text-daitan-blue group-hover:text-daitan-green mb-4 transition duration-300"></i>
+                        <h3 class="text-2xl font-bold text-white mb-2">Recrutement & Formation</h3>
+                        <p class="text-gray-400 text-sm">Sourcing, évaluation des profils, onboarding accéléré et création de Sales Playbooks.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: MODÈLES ÉCONOMIQUES & TARIFS -->
+        <section id="modeles" class="py-20 bg-daitan-light-dark mobile-padding">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-5xl font-extrabold text-daitan-green mb-4">Modèles Économiques & Tarification</h2>
+                    <p class="text-xl text-gray-400">Un modèle adapté à votre phase de croissance et à votre appétit pour l'audace.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                    <!-- Modèle 1: Fixe -->
+                    <div class="bg-daitan-dark p-8 rounded-xl shadow-xl border-b-4 border-daitan-blue">
+                        <h3 class="text-3xl font-bold text-daitan-blue mb-4">1. Fixe (Sécurité)</h3>
+                        <p class="text-gray-400 mb-6">Idéal pour le conseil, l'audit stratégique ou l'animation de processus sur une durée définie.</p>
+                        <div class="mb-6">
+                            <span class="text-4xl font-extrabold text-white">900€ - 1500€</span>
+                            <span class="text-daitan-blue">/ TJM</span>
+                        </div>
+                        <p class="text-sm font-semibold text-white uppercase tracking-wider mb-2">Inclus :</p>
+                        <ul class="space-y-2 text-gray-400 text-sm">
+                            <li class="flex items-center"><i class="fa-solid fa-check text-daitan-green mr-2"></i> Audit Stratégique</li>
+                            <li class="flex items-center"><i class="fa-solid fa-check text-daitan-green mr-2"></i> Coaching des équipes</li>
+                            <li class="flex items-center"><i class="fa-solid fa-check text-daitan-green mr-2"></i> Missions de conseil forfaitaires</li>
+                        </ul>
+                    </div>
+                    <!-- Modèle 2: Mixte -->
+                    <div class="bg-daitan-dark p-8 rounded-xl shadow-xl border-b-4 border-daitan-green transform scale-105">
+                        <h3 class="text-3xl font-bold text-daitan-green mb-4">2. Mixte (Croissance)</h3>
+                        <p class="text-gray-400 mb-6">Sécurise l'opérationnel avec une base fixe, motive par une commission alignée sur la performance.</p>
+                        <div class="mb-6">
+                            <span class="text-4xl font-extrabold text-white">3000€+</span>
+                            <span class="text-daitan-green">/ Base Mensuelle</span>
+                        </div>
+                        <p class="text-sm font-semibold text-white uppercase tracking-wider mb-2">Inclus :</p>
+                        <ul class="space-y-2 text-gray-400 text-sm">
+                            <li class="flex items-center"><i class="fa-solid fa-check text-daitan-green mr-2"></i> Force de Vente Supplétive</li>
+                            <li class="flex items-center"><i class="fa-solid fa-check text-daitan-green mr-2"></i> Commission sur CA généré (5-10%)</li>
+                            <li class="flex items-center"><i class="fa-solid fa-check text-daitan-green mr-2"></i> Pilotage de la prospection</li>
+                        </ul>
+                    </div>
+                    <!-- Modèle 3: Performance -->
+                    <div class="bg-daitan-dark p-8 rounded-xl shadow-xl border-b-4 border-daitan-blue">
+                        <h3 class="text-3xl font-bold text-daitan-blue mb-4">3. Performance (Audace)</h3>
+                        <p class="text-gray-400 mb-6">Engagement maximal : faible retainer, fort alignement des coûts sur l'atteinte des objectifs de vente.</p>
+                        <div class="mb-6">
+                            <span class="text-4xl font-extrabold text-white">500€ - 1500€</span>
+                            <span class="text-daitan-blue">/ RDV Qualifié Signé</span>
+                        </div>
+                        <p class="text-sm font-semibold text-white uppercase tracking-wider mb-2">Inclus :</p>
+                        <ul class="space-y-2 text-gray-400 text-sm">
+                            <li class="flex items-center"><i class="fa-solid fa-check text-daitan-green mr-2"></i> Coût par acquisition (CPA)</li>
+                            <li class="flex items-center"><i class="fa-solid fa-check text-daitan-green mr-2"></i> Tarification liée au succès</li>
+                            <li class="flex items-center"><i class="fa-solid fa-check text-daitan-green mr-2"></i> Partage du risque de prospection</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: CONTACT & CTA -->
+        <section id="contact" class="py-20 mobile-padding">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-5xl font-extrabold text-white mb-4">Prêt à Agir avec Audace ?</h2>
+                    <p class="text-xl text-gray-400">Contactez-nous pour un diagnostic gratuit et personnalisé de votre performance commerciale.</p>
+                </div>
+
+                <div class="max-w-3xl mx-auto bg-daitan-light-dark p-8 md:p-12 rounded-xl shadow-2xl">
+                    <form class="space-y-6">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-300 mb-2">Nom & Prénom</label>
+                            <input type="text" id="name" name="name" required class="w-full p-3 rounded-lg bg-daitan-dark border border-gray-700 focus:ring-daitan-green focus:border-daitan-green text-white">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-300 mb-2">Email Professionnel</label>
+                            <input type="email" id="email" name="email" required class="w-full p-3 rounded-lg bg-daitan-dark border border-gray-700 focus:ring-daitan-green focus:border-daitan-green text-white">
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-gray-300 mb-2">Votre Message / Votre Challenge</label>
+                            <textarea id="message" name="message" rows="4" required class="w-full p-3 rounded-lg bg-daitan-dark border border-gray-700 focus:ring-daitan-green focus:border-daitan-green text-white"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-daitan-green text-daitan-dark font-bold py-3 rounded-full shadow-lg hover:bg-opacity-90 transition duration-300 transform hover:scale-[1.01]">
+                            Envoyer ma Demande de Diagnostic
+                        </button>
+                    </form>
+                    <div class="text-center mt-6 text-gray-500 text-sm">
+                        <p>Ou contactez-nous directement : <a href="mailto:contact@daitan.fr" class="text-daitan-blue hover:underline">contact@daitan.fr</a></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full bg-daitan-dark border-t border-gray-800 mt-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row justify-between items-center text-center md:text-left">
+            <div class="flex items-center space-x-2 mb-4 md:mb-0">
+                <script>document.write(createLogo('30px').outerHTML);</script>
+                <p class="text-gray-400 text-sm">© 2024 daitan. Audace & Performance.</p>
+            </div>
+            <div class="flex space-x-6 text-gray-400">
+                <a href="#mission" class="hover:text-daitan-blue text-sm">Mission</a>
+                <a href="#piliers" class="hover:text-daitan-blue text-sm">Piliers</a>
+                <a href="#" class="hover:text-daitan-blue text-sm">Mentions Légales</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
